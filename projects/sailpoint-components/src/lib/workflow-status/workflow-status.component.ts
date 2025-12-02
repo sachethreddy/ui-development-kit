@@ -15,7 +15,12 @@ import { FormsModule } from '@angular/forms';
 
 import { SailPointSDKService } from '../sailpoint-sdk.service';
 import { GenericDialogComponent } from '../generic-dialog/generic-dialog.component';
-import { WorkflowExecutionV2025 } from 'sailpoint-api-client';
+import { WorkflowExecutionV2025, WorkflowV2025 } from 'sailpoint-api-client';
+
+interface WorkflowWithStats extends WorkflowV2025 {
+    statsLoaded?: boolean;
+    failureCount?: number;
+}
 
 @Component({
     selector: 'app-workflow-status',
@@ -41,8 +46,9 @@ export class WorkflowStatusComponent implements OnInit {
     title = 'Workflow Status';
 
     // Workflows
-    workflows: any[] = []; // Using any to avoid strict type issues if WorkflowV2025 is not fully known, but ideally WorkflowV2025
-    filteredWorkflows: any[] = [];
+    // Workflows
+    workflows: WorkflowWithStats[] = [];
+    filteredWorkflows: WorkflowWithStats[] = [];
     workflowColumns: string[] = ['name', 'owner', 'enabled', 'failures', 'action'];
 
     // Executions
@@ -50,7 +56,7 @@ export class WorkflowStatusComponent implements OnInit {
     filteredExecutions: WorkflowExecutionV2025[] = [];
     executionColumns: string[] = ['startTime', 'status', 'action'];
 
-    selectedWorkflow: any | null = null;
+    selectedWorkflow: WorkflowWithStats | null = null;
 
     loading = false;
     loadingExecutions = false;
@@ -109,10 +115,13 @@ export class WorkflowStatusComponent implements OnInit {
                 continue;
             }
             try {
+                if (!workflow.id) {
+                    continue;
+                }
                 // For 'today', we might need more than 50 if there are many runs today, 
                 // but for now 50 is a reasonable fetch limit to check recent failures.
                 // Ideally we would use a filter in the API if supported, e.g. filters: 'startTime ge ...'
-                const request: any = {
+                const request = {
                     id: workflow.id,
                     limit: 50,
                     offset: 0,
@@ -184,7 +193,7 @@ export class WorkflowStatusComponent implements OnInit {
         this.applyWorkflowFilter();
     }
 
-    async onSelectWorkflow(workflow: any) {
+    async onSelectWorkflow(workflow: WorkflowWithStats) {
         this.selectedWorkflow = workflow;
         this.loadingExecutions = true;
         this.executions = [];
@@ -192,6 +201,9 @@ export class WorkflowStatusComponent implements OnInit {
 
         try {
             // Fetch executions for this workflow
+            if (!workflow.id) {
+                return;
+            }
             const request = {
                 id: workflow.id,
                 limit: 50,
@@ -229,12 +241,12 @@ export class WorkflowStatusComponent implements OnInit {
         // Client-side pagination for workflows if needed, or just slice
     }
 
-    get visibleWorkflows(): any[] {
+    get visibleWorkflows(): WorkflowWithStats[] {
         const start = this.pageIndex * this.pageSize;
         return this.filteredWorkflows.slice(start, start + this.pageSize);
     }
 
-    async onViewDetails(execution: WorkflowExecutionV2025) {
+    onViewDetails(execution: WorkflowExecutionV2025) {
         try {
             const details = JSON.stringify(execution, null, 2);
             this.openMessageDialog(details, `Execution Details: ${execution.id}`);
