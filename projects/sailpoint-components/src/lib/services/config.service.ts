@@ -126,6 +126,14 @@ export class ConfigService {
       icon: 'dashboard',
       description: 'Manage owner graph in SailPoint.',
       enabled: false
+    },
+    {
+      name: 'workflow-status',
+      displayName: 'Workflow Status',
+      route: '/workflow-status',
+      icon: 'assessment',
+      description: 'View workflow executions and status.',
+      enabled: false
     }
   ];
 

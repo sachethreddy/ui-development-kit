@@ -1,41 +1,26 @@
 <mat-toolbar color="secondary" class="mat-elevation-z6 toolbar-with-border">
-  <button
-    mat-icon-button
-    (click)="toggleSidenav()"
-    *ngIf="isSmallScreen && isConnected"
-    aria-label="Toggle sidenav"
-  >
+  <button mat-icon-button (click)="toggleSidenav()" *ngIf="isSmallScreen && isConnected" aria-label="Toggle sidenav">
     <mat-icon>menu</mat-icon>
   </button>
-  <img
-    #logoImage
-    style="height: 50px"
-    *ngIf="logoPath && !isSmallScreen"
-    [src]="logoPath"
-    (error)="useFallbackLogo()"
-    alt="SailPoint Developer Community Logo"
-    class="logo"
-  />
+  <img #logoImage style="height: 50px" *ngIf="logoPath && !isSmallScreen" [src]="logoPath" (error)="useFallbackLogo()"
+    alt="SailPoint Developer Community Logo" class="logo" />
   <span class="spacer"></span>
 
   <!-- Connection Status Display -->
   <div *ngIf="isConnected" class="connection-status-navbar">
     <mat-icon class="connected-icon">check_circle</mat-icon>
     <span class="connection-text">Connected</span>
-    
+
     <!-- Session Status Info -->
     <div *ngIf="sessionStatus || currentEnvironment" class="session-info">
       <span class="session-type">{{ (sessionStatus?.authtype || currentEnvironment?.authtype || 'UNKNOWN') }}</span>
     </div>
-  </div>  
+  </div>
   <!-- Session Actions -->
   <div *ngIf="isConnected" class="session-actions">
-    
-    <button mat-icon-button 
-            (click)="disconnectFromISC()" 
-            aria-label="Disconnect from tenant" 
-            title="Disconnect"
-            class="disconnect-button">
+
+    <button mat-icon-button (click)="disconnectFromISC()" aria-label="Disconnect from tenant" title="Disconnect"
+      class="disconnect-button">
       <mat-icon>logout</mat-icon>
     </button>
   </div>
@@ -45,125 +30,73 @@
 </mat-toolbar>
 
 <mat-sidenav-container class="app-container">
-  <mat-sidenav
-    *ngIf="isConnected"
-    #sidenav
-    [mode]="isSmallScreen ? 'over' : 'side'"
-    [opened]="sidenavOpened"
-    (openedChange)="sidenavOpened = $event"
-  >
+  <mat-sidenav *ngIf="isConnected" #sidenav [mode]="isSmallScreen ? 'over' : 'side'" [opened]="sidenavOpened"
+    (openedChange)="sidenavOpened = $event">
     <mat-nav-list>
-      <a
-        mat-list-item
-        class="sidebar-link"
-        routerLink="/home"
-        routerLinkActive="active-link"
-        [class.disabled]="!isConnected"
-        (click)="onNavItemClick($event)"
-      >
+      <a mat-list-item class="sidebar-link" routerLink="/home" routerLinkActive="active-link"
+        [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">home</mat-icon>
         Home
       </a>
 
-      <a
-        *ngIf="isComponentEnabled('transforms')"
-        mat-list-item
-        class="sidebar-link"
-        routerLink="/transforms"
-        routerLinkActive="active-link"
-        [class.disabled]="!isConnected"
-        (click)="onNavItemClick($event)"
-      >
+      <a *ngIf="isComponentEnabled('transforms')" mat-list-item class="sidebar-link" routerLink="/transforms"
+        routerLinkActive="active-link" [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">transform</mat-icon>
         Transforms
       </a>
-        <a
-        *ngIf="isComponentEnabled('attach-rule')"
-        mat-list-item
-        class="sidebar-link"
-        routerLink="/attach-rule"
-        routerLinkActive="active-link"
-        [class.disabled]="!isConnected"
-        (click)="onNavItemClick($event)"
-      >
+      <a *ngIf="isComponentEnabled('attach-rule')" mat-list-item class="sidebar-link" routerLink="/attach-rule"
+        routerLinkActive="active-link" [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">attachment</mat-icon>
         Attach Rule
       </a>
-      <a
-        *ngIf="isComponentEnabled('identities')"
-        mat-list-item
-        class="sidebar-link"
-        routerLink="/identities"
-        routerLinkActive="active-link"
-        [class.disabled]="!isConnected"
-        (click)="onNavItemClick($event)"
-      >
+      <a *ngIf="isComponentEnabled('identities')" mat-list-item class="sidebar-link" routerLink="/identities"
+        routerLinkActive="active-link" [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">assignment_ind</mat-icon>
         Identities
       </a>
-      <a
-        *ngIf="isComponentEnabled('theme-picker')"
-        mat-list-item
-        class="sidebar-link"
-        routerLink="/theme-picker"
-        routerLinkActive="active-link"
-        [class.disabled]="!isConnected"
-        (click)="onNavItemClick($event)"
-      >
+      <a *ngIf="isComponentEnabled('theme-picker')" mat-list-item class="sidebar-link" routerLink="/theme-picker"
+        routerLinkActive="active-link" [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">palette</mat-icon>
         Theme Picker
       </a>
-      <a
-        *ngIf="isComponentEnabled('report-example')"
-        mat-list-item
-        class="sidebar-link"
-        routerLink="/report-example"
-        routerLinkActive="active-link"
-        [class.disabled]="!isConnected"
-        (click)="onNavItemClick($event)"
-      >
+      <a *ngIf="isComponentEnabled('report-example')" mat-list-item class="sidebar-link" routerLink="/report-example"
+        routerLinkActive="active-link" [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">insert_chart</mat-icon>
         Report Example
       </a>
-      <a
-        *ngIf="isComponentEnabled('component-selector')"
-        mat-list-item
-        class="sidebar-link"
-        routerLink="/component-selector"
-        routerLinkActive="active-link"
-        [class.disabled]="!isConnected"
-        (click)="onNavItemClick($event)"
-      >
+      <a *ngIf="isComponentEnabled('component-selector')" mat-list-item class="sidebar-link"
+        routerLink="/component-selector" routerLinkActive="active-link" [class.disabled]="!isConnected"
+        (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">settings</mat-icon>
         Component Selector
       </a>
       <!-- Certification Management -->
-      <a 
-        *ngIf="isComponentEnabled('certification-management')" 
-        mat-list-item class="sidebar-link" 
-        routerLink="/certification-management" 
-        routerLinkActive="active-link"
-        [class.disabled]="!isConnected"
-        (click)="onNavItemClick($event)"
-      >
+      <a *ngIf="isComponentEnabled('certification-management')" mat-list-item class="sidebar-link"
+        routerLink="/certification-management" routerLinkActive="active-link" [class.disabled]="!isConnected"
+        (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">rate_review</mat-icon>
         Certification Management
       </a>
       <!-- Accounts -->
-      <a *ngIf="isComponentEnabled('accounts')" mat-list-item class="sidebar-link" routerLink="/accounts" routerLinkActive="active-link"
-        [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
+      <a *ngIf="isComponentEnabled('accounts')" mat-list-item class="sidebar-link" routerLink="/accounts"
+        routerLinkActive="active-link" [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">dashboard</mat-icon>
         Accounts
       </a>
-      <a *ngIf="isComponentEnabled('cronicle')" mat-list-item class="sidebar-link" routerLink="/cronicle" routerLinkActive="active-link"
-        [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
+      <a *ngIf="isComponentEnabled('cronicle')" mat-list-item class="sidebar-link" routerLink="/cronicle"
+        routerLinkActive="active-link" [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
         <mat-icon class="card-icon">dashboard</mat-icon>
         Cronicle
       </a>
-      <a *ngIf="isComponentEnabled('owner-graph')" mat-list-item class="sidebar-link" routerLink="/owner-graph" routerLinkActive="active-link"
-      [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
-      <mat-icon class="card-icon">dashboard</mat-icon>
-      Owner Graph
+      <a *ngIf="isComponentEnabled('owner-graph')" mat-list-item class="sidebar-link" routerLink="/owner-graph"
+        routerLinkActive="active-link" [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
+        <mat-icon class="card-icon">dashboard</mat-icon>
+        Owner Graph
+      </a>
+      <a *ngIf="isComponentEnabled('workflow-status')" mat-list-item class="sidebar-link" routerLink="/workflow-status"
+        routerLinkActive="active-link" [class.disabled]="!isConnected" (click)="onNavItemClick($event)">
+        <mat-icon class="card-icon">assessment</mat-icon>
+        Workflow Status
       </a>
     </mat-nav-list>
   </mat-sidenav>

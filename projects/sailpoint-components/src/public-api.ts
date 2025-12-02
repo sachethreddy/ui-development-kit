@@ -7,6 +7,7 @@ export * from './lib/report-example/identity-detail-view/identity-detail-view.co
 export * from './lib/report-example/report-data.service';
 export * from './lib/report-example/report-example-routes';
 export * from './lib/report-example/report-example.component';
+export * from './lib/workflow-status/workflow-status.component';
 export * from './lib/sailpoint-components.component';
 export * from './lib/sailpoint-components.service';
 export * from './lib/sailpoint-sdk.service';
